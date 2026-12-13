@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a72412">
+  <meta name="description" content="A private, local-first personal finance dashboard.">
+  <title>MoneyKey — Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="pin-locked">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <section class="pin-screen" id="pin-gate" aria-labelledby="pin-title">
+    <form class="pin-card" id="pin-form">
+      <div class="pin-brand"><img src="assets/moneykey-mark.svg" alt=""><span>moneykey<span>.</span></span></div>
+      <h1 id="pin-title">Enter your PIN</h1>
+      <p class="pin-intro">Unlock your MoneyKey dashboard.</p>
+      <label class="pin-label" for="app-pin">6-digit PIN</label>
+      <input id="app-pin" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+      <p id="pin-error" class="pin-error" role="alert" aria-live="polite"></p>
+      <button class="button button-dark pin-submit" type="submit">Unlock MoneyKey</button>
+    </form>
+  </section>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MoneyKey home" data-view-link="dashboard">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/moneykey-mark.svg" alt=""></span>
+        <span class="brand-name">moneykey<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="accounts"><i data-lucide="landmark"></i><span>Accounts</span></button>
+        <button class="nav-item" data-view="transactions"><i data-lucide="arrow-left-right"></i><span>Transactions</span></button>
+        <button class="nav-item" data-view="reports"><i data-lucide="calendar-days"></i><span>Daily reports</span></button>
+        <button class="nav-item" data-view="budgets"><i data-lucide="chart-no-axes-column-increasing"></i><span>Budgets</span></button>
+        <button class="nav-item" data-view="savings"><i data-lucide="target"></i><span>Savings</span></button>
+        <button class="nav-item" data-view="recurring"><i data-lucide="repeat-2"></i><span>Recurring</span></button>
+        <button class="nav-item" data-view="analytics"><i data-lucide="chart-pie"></i><span>Analytics</span></button>
+      </nav>
+      <div class="topbar-actions">
+        <div class="pin-session-timer" id="pin-session-timer" role="timer" aria-live="off" aria-label="MoneyKey locks in 10 minutes" title="Time until MoneyKey locks"><i data-lucide="timer"></i><strong id="pin-time-left">10:00</strong></div>
+        <button class="icon-button notification-button" type="button" aria-label="Notifications" title="Upcoming reminders" data-action="notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+        <button class="profile-chip" type="button" data-action="profile" aria-label="Profile and data options"><span class="avatar">P</span><span class="profile-name">My space</span><i data-lucide="chevron-down"></i></button>
+        <button class="icon-button mobile-menu-button" type="button" aria-label="Open navigation" data-action="mobile-menu"><i data-lucide="menu"></i></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="workspace-label">YOUR MONEY, IN FOCUS</span></div>
+          <h1 id="welcome-title">Welcome back<span class="heading-period">.</span></h1>
+          <p class="welcome-subtitle" id="welcome-subtitle">A clearer view of your money starts here.</p>
+        </div>
+        <div class="welcome-actions">
+          <button class="button button-quiet" type="button" data-action="export"><i data-lucide="download"></i><span>Export</span></button>
+          <button class="button button-dark" type="button" data-action="add-transaction"><i data-lucide="plus"></i><span>Add transaction</span></button>
+        </div>
+      </section>
+
+      <div id="app-content" aria-live="polite"></div>
+      <footer class="app-footer">
+        <span><i data-lucide="lock-keyhole"></i> Your data stays in this browser</span>
+        <div><span class="demo-label" id="demo-label"></span><button class="text-button" type="button" data-action="data-menu">Data options</button></div>
+      </footer>
+    </main>
+  </div>
+
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <div id="modal-root"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
